@@ -23,29 +23,6 @@ const work = [
 	},
 ];
 
-const tinkering = [
-	{
-		name: 'c-webserver',
-		url: 'https://github.com/JacobStephenson97/c-webserver',
-		text: 'A small HTTP server written in C.',
-	},
-	{
-		name: 'rust-basic-webserver',
-		url: 'https://github.com/JacobStephenson97/rust-basic-webserver',
-		text: 'The same idea, in Rust.',
-	},
-	{
-		name: 'gpt-discord-bot',
-		url: 'https://github.com/JacobStephenson97/gpt-discord-bot',
-		text: 'A Rust Discord bot for GPT chat and DALL-E images.',
-	},
-	{
-		name: 'hyprpaper-wallpaper-changer',
-		url: 'https://github.com/JacobStephenson97/hyprpaper-wallpaper-changer',
-		text: 'A little wallpaper rotator for Hyprland.',
-	},
-];
-
 const year = new Date().getFullYear();
 ---
 
@@ -84,25 +61,6 @@ const year = new Date().getFullYear();
 						))
 					}
 				</ul>
-			</section>
-
-			<section>
-				<h2>Tinkering</h2>
-				<ul>
-					{
-						tinkering.map((item) => (
-							<li>
-								<div class="row">
-									<a href={item.url}>{item.name}</a>
-								</div>
-								<p>{item.text}</p>
-							</li>
-						))
-					}
-				</ul>
-				<p class="more">
-					More on <a href="https://github.com/JacobStephenson97">GitHub</a>.
-				</p>
 			</section>
 
 			<section>
@@ -199,11 +157,6 @@ const year = new Date().getFullYear();
 		font-size: 0.95rem;
 	}
 
-	.more {
-		margin: 0.5rem 0 0;
-		font-size: 0.95rem;
-		color: var(--muted);
-	}
 
 	footer {
 		margin-top: 4rem;
