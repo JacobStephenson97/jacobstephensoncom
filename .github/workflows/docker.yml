@@ -1,8 +1,11 @@
-name: CI
+name: Build and push image
 
+# Pushing to master builds the site image and pushes it to Docker Hub.
+# The server running Watchtower pulls :latest and restarts the container.
 on:
   push:
     branches: [master]
+  workflow_dispatch:
 
 jobs:
   docker:
@@ -16,7 +19,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Build and push
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           push: true
           tags: jacobstephenson/jacobstephensoncom:latest

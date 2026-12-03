@@ -1,8 +1,52 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+const work = [
+	{
+		name: 'TR Studios',
+		url: 'https://trstudios.ca',
+		label: 'trstudios.ca',
+		text: 'Websites for independent businesses: new sites, redesigns, SEO and performance work.',
+	},
+	{
+		name: 'Riskr',
+		url: 'https://riskrsuite.com',
+		label: 'riskrsuite.com',
+		text: 'Operational risk management software. Staff report incidents from any site, every risk has an owner, and leadership sees the full picture.',
+	},
+	{
+		name: 'CraftASign',
+		url: 'https://craftasign.com',
+		label: 'craftasign.com',
+		text: 'Type your wording, pick a style, and get printable sign designs in minutes.',
+	},
+];
+
+const tinkering = [
+	{
+		name: 'c-webserver',
+		url: 'https://github.com/JacobStephenson97/c-webserver',
+		text: 'A small HTTP server written in C.',
+	},
+	{
+		name: 'rust-basic-webserver',
+		url: 'https://github.com/JacobStephenson97/rust-basic-webserver',
+		text: 'The same idea, in Rust.',
+	},
+	{
+		name: 'gpt-discord-bot',
+		url: 'https://github.com/JacobStephenson97/gpt-discord-bot',
+		text: 'A Rust Discord bot for GPT chat and DALL-E images.',
+	},
+	{
+		name: 'hyprpaper-wallpaper-changer',
+		url: 'https://github.com/JacobStephenson97/hyprpaper-wallpaper-changer',
+		text: 'A little wallpaper rotator for Hyprland.',
+	},
+];
+
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -11,39 +55,170 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<Header title={SITE_TITLE} />
 		<main>
-			<h1>Welcome To My Site!</h1>
-			<p>It's pretty empty right now... but checkout some projects</p>
-			<ul>
-				<li><a href="https://bennygreeno.com" target="_blank">
-					My friend Benny's Blog
-				</a></li>
-				<li><a href="https://discord.jacobstephenson.com" target="_blank">
-					My Discord Bot - WIP
-				</a></li>
-			</ul>
-			<p>
-				The current stack for this site is just <a href="https://astro.build" target="_blank">Astro</a> and <a href="https://vitejs.dev" target="_blank">Vite</a>!
-			</p>
-			<p>Automatically built to a docker image using a github action</p>
-			<p>Pulled and updated on a local server using <a href="https://github.com/containrrr/watchtower" target="_blank">Watchtower</a></p>
+			<header>
+				<h1>Jacob Stephenson</h1>
+				<p class="intro">
+					I'm a software developer. I build web apps and business software at
+					<a href="https://trstudios.ca">TR Studios</a>, including
+					<a href="https://riskrsuite.com">Riskr</a>.
+				</p>
+				<nav class="links">
+					<a href="https://github.com/JacobStephenson97">GitHub</a>
+					<a href="https://trstudios.ca">TR Studios</a>
+				</nav>
+			</header>
+
+			<section>
+				<h2>Work</h2>
+				<ul>
+					{
+						work.map((item) => (
+							<li>
+								<div class="row">
+									<a href={item.url}>{item.name}</a>
+									<span class="meta">{item.label}</span>
+								</div>
+								<p>{item.text}</p>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section>
+				<h2>Tinkering</h2>
+				<ul>
+					{
+						tinkering.map((item) => (
+							<li>
+								<div class="row">
+									<a href={item.url}>{item.name}</a>
+								</div>
+								<p>{item.text}</p>
+							</li>
+						))
+					}
+				</ul>
+				<p class="more">
+					More on <a href="https://github.com/JacobStephenson97">GitHub</a>.
+				</p>
+			</section>
+
+			<section>
+				<h2>Friends</h2>
+				<ul>
+					<li>
+						<div class="row">
+							<a href="https://bennygreeno.com">Benny Greeno</a>
+							<span class="meta">bennygreeno.com</span>
+						</div>
+					</li>
+				</ul>
+			</section>
+
+			<footer>&copy; {year} Jacob Stephenson</footer>
 		</main>
-		<Footer />
 	</body>
 </html>
+
 <style>
-	h1 {
-		text-align: center;
+	main {
+		max-width: 620px;
+		margin: 0 auto;
+		padding: 5rem 1.5rem 3rem;
 	}
+
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: 1.75rem;
+		font-weight: 650;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
+
+	.intro {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.links {
+		display: flex;
+		gap: 1.25rem;
+		margin-top: 1rem;
+		font-size: 0.95rem;
+	}
+
+	section {
+		margin-top: 3rem;
+	}
+
+	h2 {
+		margin: 0 0 0.25rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
 	ul {
 		list-style: none;
+		margin: 0;
 		padding: 0;
 	}
-	li > a:link {
-		background: linear-gradient(to right, red, green);
-		text-decoration: none;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
+
+	li {
+		padding: 0.9rem 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	li:last-child {
+		border-bottom: none;
+	}
+
+	.row {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+	}
+
+	.row a {
+		font-weight: 550;
+	}
+
+	.meta {
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	li p {
+		margin: 0.2rem 0 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.more {
+		margin: 0.5rem 0 0;
+		font-size: 0.95rem;
+		color: var(--muted);
+	}
+
+	footer {
+		margin-top: 4rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--line);
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	@media (max-width: 520px) {
+		main {
+			padding-top: 3rem;
+		}
+		.meta {
+			display: none;
+		}
 	}
 </style>
